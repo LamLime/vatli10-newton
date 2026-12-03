@@ -1,0 +1,466 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vật lí 10 - Ba định luật Newton</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --blue:#2563eb;
+  --dark:#172554;
+  --muted:#64748b;
+  --bg:#f5f8ff;
+}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--dark);
+}
+.slide{
+  display:none;
+  min-height:100vh;
+  padding:65px 9% 110px;
+  animation:appear .4s ease;
+}
+.slide.active{display:flex;flex-direction:column;justify-content:center}
+@keyframes appear{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.tag{
+  color:var(--blue);
+  font-weight:bold;
+  letter-spacing:2px;
+  font-size:13px;
+  text-transform:uppercase;
+}
+h1{font-size:clamp(38px,6vw,76px);line-height:1.12;margin:20px 0}
+h2{font-size:clamp(30px,4vw,48px);margin:18px 0 30px}
+h3{font-size:23px;margin:10px 0}
+p,li{font-size:clamp(17px,2vw,21px);line-height:1.65}
+.subtitle{font-size:24px;color:var(--muted)}
+.blue{color:var(--blue)}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:22px;
+}
+.card{
+  background:white;
+  border:1px solid #e2e8f0;
+  padding:24px;
+  border-radius:18px;
+  box-shadow:0 8px 25px #1e40af0b;
+}
+.card p{color:#475569}
+.formula{
+  background:#eff6ff;
+  border:1px solid #bfdbfe;
+  padding:22px;
+  border-radius:16px;
+  text-align:center;
+  font-size:clamp(25px,4vw,38px);
+  font-weight:bold;
+  color:#1d4ed8;
+  margin:20px 0;
+}
+.highlight{
+  border-left:5px solid var(--blue);
+  padding:15px 22px;
+  background:#eff6ff;
+  border-radius:0 12px 12px 0;
+  margin:18px 0;
+}
+.big-number{
+  font-size:64px;
+  font-weight:bold;
+  color:var(--blue);
+}
+.visual{
+  background:linear-gradient(135deg,#dbeafe,#eff6ff);
+  padding:25px;
+  border-radius:20px;
+  text-align:center;
+  font-size:65px;
+  margin:15px 0;
+}
+.small{font-size:15px;color:var(--muted)}
+ul{padding-left:25px}
+li{margin:10px 0}
+footer{
+  position:fixed;
+  bottom:0;left:0;right:0;
+  background:#ffffffed;
+  border-top:1px solid #e2e8f0;
+  padding:13px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  z-index:5;
+}
+button{
+  background:var(--blue);
+  color:white;
+  border:0;
+  border-radius:10px;
+  padding:12px 21px;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+}
+button:hover{background:#1d4ed8}
+button:disabled{opacity:.35;cursor:not-allowed}
+#progress{
+  height:5px;
+  background:#dbeafe;
+  position:fixed;
+  top:0;left:0;
+  z-index:10;
+}
+#bar{height:100%;background:var(--blue);width:8.33%;transition:.3s}
+#counter{font-size:14px;color:var(--muted)}
+.center{text-align:center;align-items:center}
+.center .card{max-width:650px}
+@media(max-width:650px){
+ .slide{padding:45px 6% 105px}
+ .grid{grid-template-columns:1fr}
+ h2{margin-bottom:18px}
+ footer{padding:10px}
+ button{padding:11px 13px}
+}
+@media print{
+ .slide{display:flex!important;min-height:100vh;page-break-after:always}
+ footer,#progress{display:none}
+}
+</style>
+</head>
+<body>
+
+<div id="progress"><div id="bar"></div></div>
+
+<!-- SLIDE 1 -->
+<section class="slide active center">
+ <span class="tag">BÀI THUYẾT TRÌNH VẬT LÍ 10</span>
+ <h1>BA ĐỊNH LUẬT<br><span class="blue">NEWTON</span></h1>
+ <p class="subtitle">Khám phá những quy luật chi phối chuyển động</p>
+ <div class="visual">⚙️ 🚀 ⚖️</div>
+ <p>Họ và tên: ....................................</p>
+ <p>Lớp: .............................................</p>
+ <p class="small">MÔN VẬT LÍ · NĂM HỌC 2026–2027</p>
+</section>
+
+<!-- SLIDE 2 -->
+<section class="slide">
+ <span class="tag">01 · GIỚI THIỆU</span>
+ <h2>Isaac Newton là ai?</h2>
+ <div class="grid">
+  <div class="card">
+   <div class="visual">🍎</div>
+   <h3>Isaac Newton (1643–1727)</h3>
+   <p>Nhà vật lí và toán học người Anh, một trong những nhà khoa học có ảnh hưởng lớn trong lịch sử khoa học.</p>
+  </div>
+  <div class="card">
+   <h3>Những đóng góp nổi bật</h3>
+   <ul>
+    <li>Đề xuất ba định luật chuyển động.</li>
+    <li>Xây dựng định luật vạn vật hấp dẫn.</li>
+    <li>Có đóng góp quan trọng cho toán học và quang học.</li>
+   </ul>
+  </div>
+ </div>
+ <div class="highlight">
+  <b>Ý nghĩa:</b> Ba định luật Newton là nền tảng quan trọng của cơ học cổ điển.
+ </div>
+</section>
+
+<!-- SLIDE 3 -->
+<section class="slide">
+ <span class="tag">02 · KIẾN THỨC NỀN TẢNG</span>
+ <h2>Lực và chuyển động</h2>
+ <div class="grid">
+  <div class="card">
+   <div class="visual">🛒</div>
+   <h3>Lực là gì?</h3>
+   <p>Lực là đại lượng vectơ đặc trưng cho tác dụng của vật này lên vật khác, có thể làm thay đổi chuyển động hoặc làm biến dạng vật.</p>
+  </div>
+  <div class="card">
+   <div class="visual">🏃</div>
+   <h3>Chuyển động cơ học</h3>
+   <p>Là sự thay đổi vị trí của vật theo thời gian so với vật được chọn làm mốc.</p>
+  </div>
+ </div>
+ <div class="highlight">
+  Lực có thể làm vật tăng tốc, giảm tốc hoặc đổi hướng chuyển động.
+ </div>
+</section>
+
+<!-- SLIDE 4 -->
+<section class="slide">
+ <span class="tag">03 · ĐỊNH LUẬT I NEWTON</span>
+ <h2>Định luật quán tính</h2>
+ <div class="formula">
+  ΣF = 0 ⇒ v = không đổi
+ </div>
+ <p><b>Phát biểu:</b> Nếu một vật không chịu tác dụng của lực nào hoặc chịu tác dụng của các lực có hợp lực bằng không, vật đang đứng yên sẽ tiếp tục đứng yên, vật đang chuyển động sẽ tiếp tục chuyển động thẳng đều.</p>
+ <div class="grid">
+  <div class="card">
+   <h3>Vật đứng yên</h3>
+   <div class="visual">📦</div>
+   <p>Vật tiếp tục đứng yên nếu hợp lực tác dụng lên vật bằng không.</p>
+  </div>
+  <div class="card">
+   <h3>Vật chuyển động</h3>
+   <div class="visual">🚗 →</div>
+   <p>Vật tiếp tục chuyển động thẳng đều khi hợp lực bằng không.</p>
+  </div>
+ </div>
+</section>
+
+<!-- SLIDE 5 -->
+<section class="slide">
+ <span class="tag">04 · QUÁN TÍNH</span>
+ <h2>Quán tính trong đời sống</h2>
+ <p>Quán tính là tính chất của vật có xu hướng bảo toàn trạng thái đứng yên hoặc chuyển động của mình.</p>
+ <div class="grid">
+  <div class="card">
+   <div class="visual">🚌</div>
+   <h3>Xe buýt phanh đột ngột</h3>
+   <p>Hành khách có xu hướng chúi về phía trước do cơ thể duy trì trạng thái chuyển động ban đầu.</p>
+  </div>
+  <div class="card">
+   <div class="visual">🚀</div>
+   <h3>Tên lửa ngoài không gian</h3>
+   <p>Khi không còn lực đẩy, tên lửa vẫn có thể tiếp tục chuyển động nếu hợp lực tác dụng lên nó bằng không.</p>
+  </div>
+ </div>
+ <div class="highlight">
+  Khối lượng càng lớn thì mức quán tính của vật càng lớn.
+ </div>
+</section>
+
+<!-- SLIDE 6 -->
+<section class="slide">
+ <span class="tag">05 · ĐỊNH LUẬT II NEWTON</span>
+ <h2>Định luật II Newton</h2>
+ <div class="formula">
+  <span>F⃗ = m a⃗</span>
+ </div>
+ <p><b>Phát biểu:</b> Gia tốc của một vật cùng hướng với hợp lực tác dụng lên vật, có độ lớn tỉ lệ thuận với độ lớn của hợp lực và tỉ lệ nghịch với khối lượng của vật.</p>
+ <div class="grid">
+  <div class="card">
+   <h3>F – Hợp lực</h3>
+   <p>Đơn vị: niutơn (N).</p>
+  </div>
+  <div class="card">
+   <h3>m – Khối lượng</h3>
+   <p>Đơn vị: kilôgam (kg).</p>
+  </div>
+  <div class="card">
+   <h3>a – Gia tốc</h3>
+   <p>Đơn vị: mét trên giây bình phương (m/s²).</p>
+  </div>
+  <div class="card">
+   <h3>Ý nghĩa</h3>
+   <p>Lực lớn hơn tạo ra gia tốc lớn hơn nếu khối lượng không đổi.</p>
+  </div>
+ </div>
+</section>
+
+<!-- SLIDE 7 -->
+<section class="slide">
+ <span class="tag">06 · VÍ DỤ TÍNH TOÁN</span>
+ <h2>Áp dụng định luật II</h2>
+ <div class="card">
+  <h3>Đề bài</h3>
+  <p>Một vật có khối lượng 2 kg chịu tác dụng của hợp lực 10 N. Tính gia tốc của vật.</p>
+  <div class="formula">a = F / m</div>
+  <h3>Lời giải</h3>
+  <p>Ta có:</p>
+  <p>F = 10 N; m = 2 kg</p>
+  <p>Áp dụng công thức:</p>
+  <div class="formula">a = 10 / 2 = 5 m/s²</div>
+  <div class="highlight">
+   <b>Kết luận:</b> Gia tốc của vật là 5 m/s² và cùng hướng với hợp lực.
+  </div>
+ </div>
+</section>
+
+<!-- SLIDE 8 -->
+<section class="slide">
+ <span class="tag">07 · ĐỊNH LUẬT III NEWTON</span>
+ <h2>Định luật tương tác</h2>
+ <div class="formula">
+  F⃗₁₂ = −F⃗₂₁
+ </div>
+ <p><b>Phát biểu:</b> Khi vật A tác dụng lên vật B một lực thì vật B cũng tác dụng lại vật A một lực. Hai lực này cùng giá, cùng độ lớn nhưng ngược chiều.</p>
+ <div class="visual">👟 ⇄ 🌍</div>
+ <div class="grid">
+  <div class="card">
+   <h3>Lực tác dụng</h3>
+   <p>Vật A tác dụng lực lên vật B.</p>
+  </div>
+  <div class="card">
+   <h3>Lực phản tác dụng</h3>
+   <p>Vật B tác dụng lực ngược lại lên vật A.</p>
+  </div>
+ </div>
+ <div class="highlight">
+  Hai lực này tác dụng lên hai vật khác nhau nên không phải là hai lực cân bằng.
+ </div>
+</section>
+
+<!-- SLIDE 9 -->
+<section class="slide">
+ <span class="tag">08 · VÍ DỤ THỰC TẾ</span>
+ <h2>Lực và phản lực trong đời sống</h2>
+ <div class="grid">
+  <div class="card">
+   <div class="visual">🚶</div>
+   <h3>Người đi bộ</h3>
+   <p>Chân đẩy mặt đất về phía sau, mặt đất tác dụng lực đẩy người về phía trước.</p>
+  </div>
+  <div class="card">
+   <div class="visual">🏊</div>
+   <h3>Người bơi</h3>
+   <p>Người đẩy nước về phía sau, nước đẩy người tiến về phía trước.</p>
+  </div>
+  <div class="card">
+   <div class="visual">🎈</div>
+   <h3>Bóng bay phụt khí</h3>
+   <p>Khí phụt ra một hướng, bóng chuyển động theo hướng ngược lại.</p>
+  </div>
+  <div class="card">
+   <div class="visual">🚣</div>
+   <h3>Chèo thuyền</h3>
+   <p>Mái chèo đẩy nước về phía sau, nước tác dụng lực đẩy thuyền về phía trước.</p>
+  </div>
+ </div>
+</section>
+
+<!-- SLIDE 10 -->
+<section class="slide">
+ <span class="tag">09 · ỨNG DỤNG</span>
+ <h2>Ba định luật Newton được ứng dụng thế nào?</h2>
+ <div class="grid">
+  <div class="card">
+   <h3>🚗 Giao thông</h3>
+   <p>Giải thích quán tính khi xe tăng tốc, phanh và đổi hướng.</p>
+  </div>
+  <div class="card">
+   <h3>🚀 Hàng không vũ trụ</h3>
+   <p>Giải thích nguyên lí chuyển động của tên lửa nhờ lực đẩy khí.</p>
+  </div>
+  <div class="card">
+   <h3>⚽ Thể thao</h3>
+   <p>Giải thích tác dụng của lực khi đá bóng, ném bóng và chạy.</p>
+  </div>
+  <div class="card">
+   <h3>🏗️ Kĩ thuật</h3>
+   <p>Hỗ trợ tính toán lực và chuyển động trong thiết kế máy móc, công trình.</p>
+  </div>
+ </div>
+</section>
+
+<!-- SLIDE 11 -->
+<section class="slide">
+ <span class="tag">10 · CỦNG CỐ KIẾN THỨC</span>
+ <h2>Thử tài Vật lí!</h2>
+ <div class="card">
+  <h3>Câu 1</h3>
+  <p>Khi xe buýt phanh đột ngột, hành khách có xu hướng chúi về phía trước. Hiện tượng này minh họa định luật nào?</p>
+  <button onclick="answer(1,'A')">A. Định luật I Newton</button>
+  <button onclick="answer(1,'B')">B. Định luật II Newton</button>
+  <button onclick="answer(1,'C')">C. Định luật III Newton</button>
+  <p id="a1" class="small"></p>
+ </div>
+ <div class="card">
+  <h3>Câu 2</h3>
+  <p>Một vật có khối lượng 4 kg chịu hợp lực 20 N. Gia tốc của vật là bao nhiêu?</p>
+  <button onclick="answer(2,'A')">A. 4 m/s²</button>
+  <button onclick="answer(2,'B')">B. 5 m/s²</button>
+  <button onclick="answer(2,'C')">C. 10 m/s²</button>
+  <p id="a2" class="small"></p>
+ </div>
+ <div class="card">
+  <h3>Câu 3</h3>
+  <p>Lực và phản lực trong định luật III Newton có đặc điểm nào?</p>
+  <button onclick="answer(3,'A')">A. Cùng chiều</button>
+  <button onclick="answer(3,'B')">B. Ngược chiều, cùng độ lớn</button>
+  <button onclick="answer(3,'C')">C. Cùng tác dụng lên một vật</button>
+  <p id="a3" class="small"></p>
+ </div>
+</section>
+
+<!-- SLIDE 12 -->
+<section class="slide center">
+ <span class="tag">11 · TỔNG KẾT</span>
+ <h2>Ba định luật – Một nền tảng</h2>
+ <div class="grid">
+  <div class="card">
+   <div class="big-number">I</div>
+   <h3>Định luật quán tính</h3>
+   <p>Hợp lực bằng không: vận tốc không đổi.</p>
+  </div>
+  <div class="card">
+   <div class="big-number">II</div>
+   <h3>Định luật gia tốc</h3>
+   <p>Hợp lực quyết định gia tốc của vật.</p>
+  </div>
+  <div class="card">
+   <div class="big-number">III</div>
+   <h3>Định luật tương tác</h3>
+   <p>Lực và phản lực luôn xuất hiện thành từng cặp.</p>
+  </div>
+ </div>
+ <h1 class="blue">CẢM ƠN!</h1>
+ <p class="subtitle">Cảm ơn thầy cô và các bạn đã lắng nghe.</p>
+ <p>Hãy cùng khám phá thế giới bằng Vật lí!</p>
+</section>
+
+<footer>
+ <button id="prev" onclick="move(-1)">← Trước</button>
+ <span id="counter">1 / 12</span>
+ <button onclick="fullscreen()">⛶ Toàn màn hình</button>
+ <button id="next" onclick="move(1)">Tiếp →</button>
+</footer>
+
+<script>
+let current=0;
+const slides=document.querySelectorAll('.slide');
+function showSlide(n){
+ current=Math.max(0,Math.min(n,slides.length-1));
+ slides.forEach((s,i)=>s.classList.toggle('active',i===current));
+ document.getElementById('counter').textContent=
+  (current+1)+' / '+slides.length;
+ document.getElementById('bar').style.width=
+  ((current+1)/slides.length*100)+'%';
+ document.getElementById('prev').disabled=current===0;
+ document.getElementById('next').disabled=current===slides.length-1;
+}
+function move(step){showSlide(current+step)}
+function fullscreen(){
+ if(!document.fullscreenElement){
+  document.documentElement.requestFullscreen?.();
+ }else{
+  document.exitFullscreen?.();
+ }
+}
+document.addEventListener('keydown',e=>{
+ if(e.key==='ArrowRight'||e.key===' '){move(1)}
+ if(e.key==='ArrowLeft'){move(-1)}
+});
+function answer(q,choice){
+ const correct={1:'A',2:'B',3:'B'};
+ const message=choice===correct[q]
+  ?'✓ Chính xác! Bạn đã trả lời đúng.'
+  :'Chưa chính xác. Đáp án đúng là '+correct[q]+'. Hãy thử ghi nhớ nhé!';
+ document.getElementById('a'+q).textContent=message;
+}
+showSlide(0);
+</script>
+</body>
+</html>
